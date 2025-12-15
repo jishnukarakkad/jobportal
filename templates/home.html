@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Job Portal</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f3f4f6;
+      }
+
+      .layout {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* ===== SIDEBAR (DARK) ===== */
+      .sidebar {
+        width: 260px;
+        background: #020617;
+        color: #e5e7eb;
+        padding: 24px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .brand {
+        font-size: 22px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 30px;
+      }
+
+      .brand span.icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #2563eb, #22c55e);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+
+      .sidebar-text {
+        font-size: 13px;
+        color: #9ca3af;
+        margin-bottom: 20px;
+      }
+
+      .sidebar-section-title {
+        font-size: 12px;
+        text-transform: uppercase;
+        color: #6b7280;
+        margin-bottom: 8px;
+        letter-spacing: 0.08em;
+      }
+
+      .sidebar-links a {
+        display: block;
+        font-size: 14px;
+        color: #d1d5db;
+        text-decoration: none;
+        padding: 7px 0;
+      }
+
+      .sidebar-links a:hover {
+        color: white;
+      }
+
+      .sidebar-user {
+        font-size: 14px;
+        color: #e5e7eb;
+      }
+
+      .sidebar-user span {
+        display: block;
+        font-size: 12px;
+        color: #9ca3af;
+      }
+
+      .sidebar-auth a {
+        font-size: 14px;
+        color: #60a5fa;
+        text-decoration: none;
+        margin-right: 8px;
+      }
+
+      .sidebar-auth a:hover {
+        text-decoration: underline;
+      }
+
+      /* ===== MAIN AREA (LIGHT) ===== */
+      .main {
+        flex: 1;
+        background: #f9fafb;
+        padding: 26px 36px 50px;
+      }
+
+      .main-inner {
+        max-width: 1150px;
+        margin: 0 auto;
+      }
+
+      /* ===== TOP BAR ===== */
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .hero-title {
+        font-size: 26px;
+        font-weight: bold;
+        color: #111827;
+      }
+
+      .hero-title span {
+        background: linear-gradient(90deg, #2563eb, #22c55e);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-subtitle {
+        font-size: 14px;
+        color: #6b7280;
+      }
+
+      .search-box {
+        background: white;
+        border-radius: 999px;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #e5e7eb;
+      }
+
+      .search-box input {
+        border: none;
+        outline: none;
+        font-size: 13px;
+      }
+
+      /* ===== JOB LIST ===== */
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+
+      .section-header h2 {
+        margin: 0;
+        font-size: 18px;
+        color: #111827;
+      }
+
+      .section-header span {
+        font-size: 13px;
+        color: #6b7280;
+      }
+
+      .job-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      @media (min-width: 850px) {
+        .job-list {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (min-width: 1150px) {
+        .job-list {
+          grid-template-columns: 1fr 1fr 1fr;
+        }
+      }
+
+      /* ===== JOB CARD ===== */
+      .job-card {
+        background: white;
+        border-radius: 14px;
+        padding: 18px 20px;
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .job-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+      }
+
+      .job-title {
+        font-size: 17px;
+        font-weight: bold;
+        color: #111827;
+      }
+
+      .company {
+        color: #4b5563;
+        font-size: 14px;
+      }
+
+      .meta {
+        font-size: 13px;
+        color: #6b7280;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        background: #e0f2fe;
+        color: #0369a1;
+        width: fit-content;
+        margin-top: 6px;
+      }
+
+      .salary {
+        margin-top: 6px;
+        font-weight: bold;
+        color: #16a34a;
+        font-size: 14px;
+      }
+
+      /* ===== APPLY BUTTON ===== */
+      .btn-apply {
+        margin-top: 12px;
+        align-self: flex-start;
+        background: linear-gradient(90deg, #2563eb, #1d4ed8);
+        color: white;
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.18s ease, box-shadow 0.18s ease,
+          background 0.18s ease;
+        box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
+      }
+
+      .btn-apply:hover {
+        background: linear-gradient(90deg, #1d4ed8, #1e40af);
+        transform: translateY(-3px) scale(1.08);
+        box-shadow: 0 12px 28px rgba(37, 99, 235, 0.55);
+      }
+
+      .no-jobs {
+        color: #6b7280;
+        text-align: center;
+        margin-top: 40px;
+      }
+
+      @media (max-width: 780px) {
+        .sidebar {
+          display: none;
+        }
+
+        .main {
+          padding: 22px 18px 40px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div>
+          <div class="brand">
+            <span class="icon">J</span>
+            <span>Job Portal</span>
+          </div>
+
+          <p class="sidebar-text">
+            Find, apply, and track your tech jobs easily.
+          </p>
+
+          <div>
+            <div class="sidebar-section-title">Navigation</div>
+            <div class="sidebar-links">
+              <a href="/">Latest Jobs</a>
+              <a href="{% url 'my_applications' %}">My Applications</a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          {% if user.is_authenticated %}
+          <div class="sidebar-section-title">Logged in as</div>
+          <div class="sidebar-user">
+            {{ user.username }}
+            <span>Ready to apply</span>
+          </div>
+          <div class="sidebar-auth" style="margin-top: 8px">
+            <a href="{% url 'logout' %}">Logout</a>
+          </div>
+          {% else %}
+          <div class="sidebar-section-title">Account</div>
+          <div class="sidebar-auth">
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
+          </div>
+          {% endif %}
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main">
+        <div class="main-inner">
+          <!-- TOP BAR -->
+          <div class="top-bar">
+            <div>
+              <div class="hero-title">
+                Find your next <span>dream job</span>
+              </div>
+              <div class="hero-subtitle">
+                Browse fresh opportunities and apply instantly.
+              </div>
+            </div>
+
+            <div class="search-box">
+              🔍
+              <input
+                type="text"
+                placeholder="Search jobs (UI only)"
+              />
+            </div>
+          </div>
+
+          <!-- JOB LIST -->
+          <div class="section-header">
+            <h2>Latest Jobs</h2>
+            <span>Updated daily</span>
+          </div>
+
+          {% if jobs %}
+          <div class="job-list">
+            {% for job in jobs %}
+            <div class="job-card">
+              <div class="job-title">{{ job.title }}</div>
+              <div class="company">{{ job.company_name }}</div>
+
+              <div class="meta">
+                {{ job.location }} · {{ job.job_type }}
+              </div>
+
+              <span class="badge">
+                Posted {{ job.created_at|date:"M d, Y" }}
+              </span>
+
+              <div class="salary">{{ job.salary }}</div>
+
+              <a href="{% url 'job_detail' job.id %}" class="btn-apply">
+                View & Apply
+              </a>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="no-jobs">No jobs available at the moment.</p>
+          {% endif %}
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

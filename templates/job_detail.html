@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ job.title }} - {{ job.company_name }}</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f3f4f6;
+        margin: 0;
+        padding: 0;
+      }
+
+      .navbar {
+        background: #111827;
+        color: white;
+        padding: 15px 40px;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 0 15px;
+      }
+
+      .back-link {
+        font-size: 14px;
+        margin-bottom: 15px;
+      }
+
+      .back-link a {
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      .card {
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+      }
+
+      .title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 6px;
+      }
+
+      .company {
+        font-size: 15px;
+        color: #4b5563;
+        margin-bottom: 10px;
+      }
+
+      .meta {
+        font-size: 14px;
+        color: #6b7280;
+        margin-bottom: 12px;
+      }
+
+      .salary {
+        font-weight: bold;
+        color: #16a34a;
+        margin-bottom: 18px;
+        font-size: 16px;
+      }
+
+      .description-title {
+        font-weight: bold;
+        margin-bottom: 6px;
+      }
+
+      .description {
+        font-size: 14px;
+        color: #374151;
+        line-height: 1.6;
+        white-space: pre-line;
+      }
+
+      /* ✅ UPDATED STRONG POPUP ANIMATION BUTTON */
+      .btn-apply {
+        margin-top: 20px;
+        display: inline-block;
+        background: #2563eb;
+        color: white;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        text-decoration: none;
+        border: none;
+
+        transition: transform 0.2s ease-out, 
+                    box-shadow 0.2s ease-out, 
+                    background 0.2s ease-out;
+
+        box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+      }
+
+      .btn-apply:hover {
+        background: #1d4ed8;
+        transform: translateY(-4px) scale(1.12);
+        box-shadow: 0 12px 28px rgba(37, 99, 235, 0.55);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="navbar">Job Portal</div>
+
+    <div class="container">
+      <div class="back-link">
+        <a href="/">← Back to Jobs</a>
+      </div>
+
+      <div class="card">
+        <div class="title">{{ job.title }}</div>
+        <div class="company">{{ job.company_name }}</div>
+
+        <div class="meta">
+          {{ job.location }} · {{ job.job_type }} · Posted on
+          {{ job.created_at|date:"M d, Y" }}
+        </div>
+
+        <div class="salary">{{ job.salary }}</div>
+
+        <div class="description-title">Job Description</div>
+        <div class="description">{{ job.description }}</div>
+
+        <a href="{% url 'apply_job' job.id %}" class="btn-apply">Apply Now</a>
+      </div>
+    </div>
+  </body>
+</html>

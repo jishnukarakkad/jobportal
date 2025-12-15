@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apply – {{ job.title }}</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+    }
+
+    .page {
+      max-width: 700px;
+      margin: 40px auto;
+      background: white;
+      padding: 40px 50px;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* STEPS */
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .step {
+      text-align: center;
+      flex: 1;
+      position: relative;
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .step::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      right: -50%;
+      width: 100%;
+      height: 2px;
+      background: #e5e7eb;
+      z-index: -1;
+    }
+
+    .step:last-child::after {
+      display: none;
+    }
+
+    .circle {
+      width: 20px;
+      height: 20px;
+      background: #2563eb;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+    }
+
+    .active {
+      color: #2563eb;
+      font-weight: bold;
+    }
+
+    /* CONTENT */
+    h2 {
+      margin-bottom: 6px;
+      color: #111827;
+    }
+
+    .company {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 14px;
+      border-radius: 6px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+
+    .submit {
+      margin-top: 30px;
+      padding: 12px 26px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit:hover {
+      background: #1d4ed8;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- STEPS -->
+    <div class="steps">
+      <div class="step active">
+        <div class="circle"></div>
+        Apply
+      </div>
+      <div class="step">
+        <div class="circle" style="background:#e5e7eb"></div>
+        Review
+      </div>
+      <div class="step">
+        <div class="circle" style="background:#e5e7eb"></div>
+        Done
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <h2>{{ job.title }}</h2>
+    <div class="company">{{ job.company_name }}</div>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <label>Upload Resume</label>
+      <input type="file" name="resume" required>
+      <div class="note">PDF or DOC format recommended</div>
+
+      <button type="submit" class="submit">
+        Submit Application
+      </button>
+    </form>
+
+  </div>
+</body>
+</html>
+
+
